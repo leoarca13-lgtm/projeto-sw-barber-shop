@@ -1,0 +1,139 @@
+:root {
+    --primary-blue: #0085ff;
+    --bg-main: #0a0f18;      /* Fundo Pipefy Style */
+    --card-bg: #161b26;      
+    --card-hover: #1f2633;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f2f5;
+    --text-muted: #94a3b8;
+    
+    /* Cores de Status Pipefy */
+    --pipe-blue: #0085ff;
+    --pipe-green: #00d38d;
+    --pipe-gold: #f2c94c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { 
+    background-color: var(--bg-main); 
+    color: var(--text-main); 
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.content { 
+    padding: 40px 20px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    min-height: 100vh;
+}
+
+.content-header { 
+    margin-bottom: 35px; 
+    border-bottom: 1px solid var(--border-color); 
+    padding-bottom: 20px; 
+}
+
+.content-header h1 { font-size: 1.5rem; font-weight: 600; }
+.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+/* --- GRID DE CARDS ESTILO PIPEFY --- */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s ease;
+}
+
+.stat-card:hover { background: var(--card-hover); }
+
+/* Faixa lateral Pipefy */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+}
+.stat-card.blue::before { background: var(--pipe-blue); }
+.stat-card.green::before { background: var(--pipe-green); }
+.stat-card.gold::before { background: var(--pipe-gold); }
+
+.stat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.stat-label { color: var(--text-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 1.8rem; font-weight: 700; color: var(--text-main); }
+
+/* --- GRÁFICO --- */
+.chart-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+}
+.chart-container { height: 300px; width: 100%; }
+
+/* --- SIDEBAR INTELIGENTE (RETORNO) --- */
+.menu-toggle {
+    position: fixed;
+    bottom: 25px; right: 25px;
+    width: 60px; height: 60px;
+    background: var(--primary-blue);
+    color: white; border: none; border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0, 133, 255, 0.4);
+    cursor: pointer; z-index: 2100;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sidebar {
+    position: fixed;
+    bottom: 95px; right: 25px;
+    width: 280px;
+    max-height: calc(100vh - 120px);
+    background: #111827;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    z-index: 2000;
+    opacity: 0; visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+.sidebar-scroll-container { padding: 20px; }
+.sidebar-header { text-align: center; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+.sidebar-logo { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--primary-blue); margin-bottom: 10px; }
+
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 15px; color: var(--text-muted);
+    text-decoration: none; border-radius: 10px; transition: 0.2s;
+}
+.nav-item:hover, .nav-item.active { background: rgba(0, 133, 255, 0.1); color: var(--primary-blue); }
+
+.btn-logout {
+    width: 100%; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444; padding: 12px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 15px;
+}
+
+/* Botão Flutuante (Menu Mobile) */
+.menu-toggle:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: brightness(1.1);
+}

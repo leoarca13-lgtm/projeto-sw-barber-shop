@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canhota Barber Shop - Admin</title>
+    <link rel="stylesheet" href="dashboard-admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-layout">
+
+    <main class="content">
+        <header class="content-header">
+            <h1>Painel de Controle</h1>
+            <p class="subtitle">Visão geral do seu negócio</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i data-lucide="users"></i></div>
+                <div class="stat-data">
+                    <span class="stat-label">Total Clientes</span>
+                    <h2 id="total-clientes">...</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i data-lucide="user-check"></i></div>
+                <div class="stat-data">
+                    <span class="stat-label">Barbeiros Ativos</span>
+                    <h2 id="barbeiros-ativos">...</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon gold"><i data-lucide="dollar-sign"></i></div>
+                <div class="stat-data">
+                    <span class="stat-label">Ganho do Dia</span>
+                    <h2 id="ganho-dia">R$ 0,00</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="chart-container">
+                <h3>Lucro Quinzenal</h3>
+                <canvas id="lucroChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <button class="menu-toggle" id="menu-btn" onclick="toggleSidebar(event)">
+        <i data-lucide="menu" id="menu-icon" style="pointer-events: none;"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-scroll-container">
+            <div class="sidebar-header">
+                <img src="../../images/logo-barber.png" alt="Logo" class="sidebar-logo">
+                <div class="admin-info">
+                    <span class="admin-name">Canhota</span>
+                    <span class="admin-role">Administrador</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-admin.html" class="nav-item active"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+                <a href="../equipe/admin-equipe.html" class="nav-item"><i data-lucide="users"></i><span>Equipe</span></a>
+                <a href="../clientes/admin-clientes.html" class="nav-item"><i data-lucide="book-user"></i><span>Clientes</span></a>
+                <a href="../servicos/admin-servicos.html" class="nav-item"><i data-lucide="scissors"></i><span>Serviços</span></a>
+                <a href="../opcoes/admin-opcoes.html" class="nav-item"><i data-lucide="settings"></i><span>Opções</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn-logout"><i data-lucide="log-out"></i><span>Sair</span></button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../../app.js"></script> 
+    <script src="dashboard-admin.js"></script>
+</body>
+</html>

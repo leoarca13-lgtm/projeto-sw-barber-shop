@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Canhota Barber Shop</title>
+    <link rel="stylesheet" href="admin-servicos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dashboard-layout">
+
+    <main class="content">
+        <header class="content-header">
+            <h1>Gestão de Serviços</h1>
+            <p class="subtitle">Gerencie o catálogo, preços e tempos de execução</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card blue">
+                <div class="stat-header">
+                    <span class="stat-label">Serviços Ativos</span>
+                </div>
+                <h2 class="stat-value" id="total-servicos">0</h2>
+            </div>
+
+            <div class="stat-card green" onclick="abrirModal()" style="cursor: pointer;">
+                <div class="stat-header">
+                    <span class="stat-label">Ações</span>
+                </div>
+                <h2 class="stat-value" style="font-size: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <i data-lucide="plus-circle"></i> Cadastrar Novo
+                </h2>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h3 style="margin-bottom: 20px; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Lista de Serviços</h3>
+            <div id="services-list" class="services-container">
+                </div>
+        </section>
+    </main>
+
+    <button class="menu-toggle" id="menu-btn" onclick="toggleSidebar(event)">
+        <i data-lucide="menu" id="menu-icon" style="pointer-events: none;"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-scroll-container">
+            <div class="sidebar-header">
+                <img src="../../images/logo-barber.png" alt="Logo" class="sidebar-logo">
+                <div class="admin-info">
+                    <span class="admin-name">Canhota</span>
+                    <span class="admin-role">Administrador</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard-admin.html" class="nav-item"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+                <a href="../equipe/admin-equipe.html" class="nav-item"><i data-lucide="users"></i><span>Equipe</span></a>
+                <a href="../clientes/admin-clientes.html" class="nav-item"><i data-lucide="book-user"></i><span>Clientes</span></a>
+                <a href="admin-servicos.html" class="nav-item active"><i data-lucide="scissors"></i><span>Serviços</span></a>
+                <a href="../opcoes/admin-opcoes.html" class="nav-item"><i data-lucide="settings"></i><span>Opções</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn-logout"><i data-lucide="log-out"></i><span>Sair</span></button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="modal-servico">
+        <div class="modal-content">
+            <h2 id="modal-title">Novo Serviço</h2>
+            <form id="form-servico">
+                <input type="hidden" id="servico-id">
+                <div class="form-group">
+                    <label>NOME DO SERVIÇO</label>
+                    <input type="text" id="nome" placeholder="Ex: Barba Completa" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>DURAÇÃO (MIN)</label>
+                        <input type="number" id="duracao_minutos" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>PREÇO (R$)</label>
+                        <input type="number" step="0.01" id="preco" placeholder="35.00" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save">Salvar Alterações</button>
+                    <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../../app.js"></script> 
+    <script src="admin-servicos.js"></script>
+</body>
+</html>

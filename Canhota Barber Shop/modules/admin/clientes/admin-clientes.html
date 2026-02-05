@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Canhota Barber Shop</title>
+    <link rel="stylesheet" href="admin-clientes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dashboard-layout">
+
+    <main class="content">
+        <header class="content-header">
+            <h1>Gestão de Clientes</h1>
+            <p class="subtitle">Controle sua base de usuários</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card blue">
+                <span class="stat-label">Total de Clientes</span>
+                <h2 class="stat-value" id="total-clientes">0</h2>
+            </div>
+            <div class="stat-card green">
+                <span class="stat-label">Agendados Hoje</span>
+                <h2 class="stat-value" id="agendados-hoje">0</h2>
+            </div>
+            <div class="stat-card gold">
+                <span class="stat-label">Frequentes (Mês)</span>
+                <h2 class="stat-value" id="clientes-frequentes">0</h2>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <div class="list-controls">
+                <div class="search-wrapper" id="search-wrapper">
+                    <button class="btn-search-trigger" onclick="toggleSearch()">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <input type="text" id="search-input" class="minimal-search" placeholder="Buscar cliente..." oninput="filtrarClientes()">
+                </div>
+                <button class="btn-add-main" onclick="abrirModal()">
+                    <i data-lucide="user-plus"></i> Novo Cliente
+                </button>
+            </div>
+
+            <div id="clients-list" class="clients-scroll-area"></div>
+        </section>
+    </main>
+
+    <button class="menu-toggle" onclick="toggleSidebar(event)">
+        <i data-lucide="menu" id="menu-icon"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-scroll-container">
+            <div class="sidebar-header">
+                <img src="../../images/logo-barber.png" alt="Logo" class="sidebar-logo">
+                <div class="admin-info">
+                    <span class="admin-name">Canhota</span>
+                    <span class="admin-role">Administrador</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard-admin.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+                <a href="../equipe/admin-equipe.html" class="nav-item">
+                    <i data-lucide="users"></i><span>Equipe</span>
+                </a>
+                <a href="admin-clientes.html" class="nav-item active">
+                    <i data-lucide="book-user"></i><span>Clientes</span>
+                </a>
+                <a href="../servicos/admin-servicos.html" class="nav-item">
+                    <i data-lucide="scissors"></i><span>Serviços</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <button onclick="handleLogout()" class="btn-logout">
+                    <i data-lucide="log-out"></i><span>Sair da Conta</span>
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="modal-cliente">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="modal-title">Novo Cliente</h2>
+                <button class="close-modal-btn" onclick="fecharModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </header>
+            
+            <div class="modal-body">
+                <form id="form-cliente">
+                    <input type="hidden" id="cliente-id">
+                    <div class="form-group">
+                        <label>NOME COMPLETO</label>
+                        <input type="text" id="full_name_input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-MAIL</label>
+                        <input type="email" id="email_input" required>
+                    </div>
+                    
+                    <div class="form-row-mobile">
+                        <div class="form-group">
+                            <label>WHATSAPP</label>
+                            <input type="text" id="whatsapp_input" required>
+                        </div>
+                        <div id="senha-group" class="form-group">
+                            <label>SENHA</label>
+                            <input type="password" id="senha_input">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-save-modal">Salvar Cliente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../../app.js"></script> 
+    <script src="admin-clientes.js"></script>
+</body>
+</html>

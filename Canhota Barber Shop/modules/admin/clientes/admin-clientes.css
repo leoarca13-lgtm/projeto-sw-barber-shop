@@ -1,0 +1,197 @@
+:root {
+    --primary-blue: #0085ff;
+    --bg-main: #0a0f18;
+    --card-bg: #161b26;
+    --card-hover: #1f2633;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f2f5;
+    --text-muted: #94a3b8;
+    --pipe-blue: #0085ff;
+    --pipe-green: #00d38d;
+    --pipe-gold: #f2c94c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-main); color: var(--text-main); overflow-x: hidden; }
+
+.content { padding: 30px 20px; max-width: 1200px; margin: 0 auto; }
+
+/* Stats */
+.stats-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+.stat-card { 
+    background: var(--card-bg); 
+    padding: 20px; 
+    border-radius: 12px; 
+    border: 1px solid var(--border-color); 
+    position: relative; 
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.stat-card.blue::before { background: var(--pipe-blue); }
+.stat-card.green::before { background: var(--pipe-green); }
+.stat-card.gold::before { background: var(--pipe-gold); }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.stat-value { font-size: 1.8rem; font-weight: 700; margin-top: 5px; }
+
+/* Busca e Ações */
+.list-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 15px; }
+.search-wrapper { display: flex; align-items: center; position: relative; flex-grow: 1; }
+.btn-search-trigger { background: var(--card-bg); border: 1px solid var(--border-color); color: white; padding: 10px; border-radius: 50%; cursor: pointer; transition: 0.3s; z-index: 2; }
+.minimal-search { 
+    width: 0; opacity: 0; padding: 10px 0; border: none; background: transparent; 
+    color: white; outline: none; transition: 0.4s ease; border-bottom: 1px solid var(--primary-blue); margin-left: -10px; padding-left: 20px;
+}
+.search-wrapper.active .minimal-search { width: 100%; opacity: 1; margin-left: 10px; }
+.btn-add-main { background: var(--primary-blue); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+
+/* Listagem de Clientes - LARGURA REDUZIDA */
+.clients-scroll-area { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    max-height: 65vh; 
+    overflow-y: auto; 
+    max-width: 850px; /* Reduzindo a largura aqui */
+    margin: 0 auto; 
+}
+
+.client-card { 
+    background: var(--card-bg); 
+    border: 1px solid var(--border-color); 
+    padding: 15px 20px; 
+    border-radius: 12px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    transition: all 0.2s ease;
+}
+.client-card:hover { border-color: var(--primary-blue); background: var(--card-hover); transform: translateX(5px); }
+
+.client-info h4 { font-size: 1rem; color: var(--text-main); }
+.client-info p { font-size: 0.85rem; color: var(--text-muted); }
+.last-cut-info { display: block; font-size: 0.75rem; color: var(--pipe-green); margin-top: 5px; font-weight: 600; }
+
+.client-actions { display: flex; gap: 8px; }
+.btn-circle { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-color); background: rgba(255,255,255,0.03); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.btn-circle:hover { background: var(--primary-blue); border-color: var(--primary-blue); transform: scale(1.1); }
+.btn-whatsapp:hover, .btn-wa:hover { background: #25d366 !important; border-color: #25d366 !important; }
+.btn-delete:hover, .btn-del:hover { background: #ef4444 !important; border-color: #ef4444 !important; }
+.btn-history:hover { background: var(--pipe-gold) !important; border-color: var(--pipe-gold) !important; color: #000 !important; }
+
+/* Sidebar e Modal permanecem com os estilos memorizados */
+.menu-toggle { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: var(--primary-blue); border: none; border-radius: 50%; color: white; z-index: 2100; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(0, 133, 255, 0.4); }
+.sidebar { position: fixed; bottom: 95px; right: 25px; width: 280px; max-height: calc(100vh - 120px); background: #111827; border: 1px solid var(--border-color); border-radius: 20px; z-index: 2000; opacity: 0; visibility: hidden; transform: translateY(20px); transition: 0.3s; overflow-y: auto; }
+.sidebar.active { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-muted); text-decoration: none; border-radius: 10px; transition: 0.2s; }
+.nav-item:hover, .nav-item.active { background: rgba(0, 133, 255, 0.1); color: var(--primary-blue); }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 3000; backdrop-filter: blur(4px); }
+.modal-overlay.active { display: flex; }
+.modal-content { background: var(--card-bg); padding: 25px; border-radius: 16px; border: 1px solid var(--border-color); width: 95%; max-width: 450px; max-height: 90vh; display: flex; flex-direction: column; }
+.form-group { margin-bottom: 15px; }
+.form-group label { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px; }
+.form-group input { width: 100%; background: var(--bg-main); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; color: white; outline: none; }
+
+/* BARRA DE ROLAGEM DARK */
+.clients-scroll-area::-webkit-scrollbar { width: 5px; }
+.clients-scroll-area::-webkit-scrollbar-track { background: transparent; }
+.clients-scroll-area::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.clients-scroll-area::-webkit-scrollbar-thumb:hover { background: var(--primary-blue); }
+
+/* BOTÕES ANIMADOS */
+.btn-save-modal {
+    background: linear-gradient(135deg, var(--primary-blue), #0056b3) !important;
+    color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 4px 15px rgba(0, 133, 255, 0.3); cursor: pointer;
+}
+.btn-save-modal:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 133, 255, 0.4); }
+
+.close-modal-btn { background: rgba(255, 255, 255, 0.05); border: none; color: #94a3b8; width: 36px; height: 36px; border-radius: 10px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+.close-modal-btn:hover { background: #ef4444; color: white; transform: rotate(90deg); }
+
+/* --- SIDEBAR INTELIGENTE (RETORNO) --- */
+.menu-toggle {
+    position: fixed;
+    bottom: 25px; right: 25px;
+    width: 60px; height: 60px;
+    background: var(--primary-blue);
+    color: white; border: none; border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0, 133, 255, 0.4);
+    cursor: pointer; z-index: 2100;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sidebar {
+    position: fixed;
+    bottom: 95px; right: 25px;
+    width: 280px;
+    max-height: calc(100vh - 120px);
+    background: #111827;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    z-index: 2000;
+    opacity: 0; visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+.sidebar-scroll-container { padding: 20px; }
+.sidebar-header { text-align: center; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+.sidebar-logo { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--primary-blue); margin-bottom: 10px; }
+
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 15px; color: var(--text-muted);
+    text-decoration: none; border-radius: 10px; transition: 0.2s;
+}
+.nav-item:hover, .nav-item.active { background: rgba(0, 133, 255, 0.1); color: var(--primary-blue); }
+
+.btn-logout {
+    width: 100%; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444; padding: 12px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 15px;
+}
+
+/* Botão Flutuante (Menu Mobile) */
+.menu-toggle:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: brightness(1.1);
+}
+
+/* --- AJUSTE EXCLUSIVO PARA LISTA NO MOBILE --- */
+@media (max-width: 580px) {
+    .client-card {
+        flex-direction: column; /* Joga os botões para baixo do texto */
+        align-items: flex-start; /* Alinha tudo à esquerda */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .client-info {
+        width: 100%;
+    }
+
+    .client-actions {
+        width: 100%;
+        justify-content: space-between; /* Distribui os botões na largura total */
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color); /* Cria uma divisão sutil */
+    }
+    
+    .btn-circle {
+        flex: 1; /* Faz os botões ficarem um pouco maiores e clicáveis no touch */
+        max-width: 45px;
+    }
+    
+    /* Garante que o texto longo não quebre o layout */
+    .client-info p {
+        word-break: break-all;
+    }
+}

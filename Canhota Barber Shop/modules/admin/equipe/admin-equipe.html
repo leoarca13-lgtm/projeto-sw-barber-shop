@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Equipe - Canhota Barber Shop</title>
+    <link rel="stylesheet" href="admin-equipe.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dashboard-layout">
+
+    <main class="content">
+        <header class="content-header">
+            <h1>Gestão de Equipe</h1>
+            <p class="subtitle">Administre os profissionais e acompanhe os atendimentos de hoje</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card blue">
+                <div class="stat-icon"><i data-lucide="users"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">Barbeiros Ativos</span>
+                    <h2 class="stat-value" id="total-equipe">0</h2>
+                </div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-icon"><i data-lucide="calendar-check"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">Atendimentos Hoje</span>
+                    <h2 class="stat-value" id="atendimentos-hoje">0</h2>
+                </div>
+            </div>
+            <div class="stat-card green" onclick="abrirModal()" style="cursor: pointer;">
+                <div class="stat-icon"><i data-lucide="user-plus"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">Ação</span>
+                    <h2 class="stat-value" style="font-size: 1.1rem;">Novo Barbeiro</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h3 class="section-title">Profissionais Cadastrados</h3>
+            <div id="equipe-list" class="equipe-container"></div>
+        </section>
+    </main>
+
+    <button class="menu-toggle" onclick="toggleSidebar(event)">
+        <i data-lucide="menu" id="menu-icon"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-scroll-container">
+            <div class="sidebar-header">
+                <img src="../../images/logo-barber.png" alt="Logo" class="sidebar-logo">
+                <div class="admin-info">
+                    <span class="admin-name">Canhota Administrador</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard-admin.html" class="nav-item"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+                <a href="admin-equipe.html" class="nav-item active"><i data-lucide="users"></i><span>Equipe</span></a>
+                <a href="../clientes/admin-clientes.html" class="nav-item"><i data-lucide="book-user"></i><span>Clientes</span></a>
+                <a href="../servicos/admin-servicos.html" class="nav-item"><i data-lucide="scissors"></i><span>Serviços</span></a>
+                <a href="../opcoes/admin-opcoes.html" class="nav-item"><i data-lucide="settings"></i><span>Opções</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn-logout">Sair</button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="modal-equipe">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Configurar Barbeiro</h2>
+                <button class="close-modal-btn" onclick="fecharModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-equipe">
+                    <input type="hidden" id="membro-id">
+                    <div class="form-grid">
+                        <div class="form-group full-width upload-container">
+                            <label>Foto do Barbeiro</label>
+                            <div class="photo-preview-wrapper">
+                                <img id="photo-preview" src="https://via.placeholder.com/100" alt=" ">
+                                <input type="file" id="foto_file" accept="image/*">
+                                <div class="upload-badge"><i data-lucide="camera"></i></div>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Nome Completo</label>
+                            <input type="text" id="full_name" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>WhatsApp</label>
+                            <input type="text" id="whatsapp" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>E-mail (Login)</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label id="label-pass">Senha de Acesso</label>
+                            <input type="password" id="password">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+                <button type="submit" form="form-equipe" id="btn-submit" class="btn-save">Salvar Barbeiro</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../../app.js"></script> 
+    <script src="admin-equipe.js"></script>
+</body>
+</html>

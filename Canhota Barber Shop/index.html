@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canhota Barber Shop - Acesso</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <img src="modules/images/logo-barber.png" alt="Logo Canhota">
+            </div>
+            <h1 id="auth-title">Canhota Barber</h1>
+            <p class="subtitle">LOGIN</p>
+        </div>
+
+        <div id="login-container">
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="email" id="login-email" placeholder="E-mail" required>
+                    <i data-lucide="mail" class="input-icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="Senha" required>
+                    <i data-lucide="lock" class="input-icon"></i>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> <span>Lembrar-me</span>
+                    </label>
+                    <a href="#" class="forgot-link" onclick="resetPassword()">Esqueceu a senha?</a>
+                </div>
+                <button type="submit" class="btn-primary">Entrar <i data-lucide="arrow-right"></i></button>
+            </form>
+            <div class="toggle-auth">
+                Novo por aqui? <a href="#" onclick="toggleAuth('register')">Crie sua conta</a>
+            </div>
+            <div class="divider"><span>OU CONTINUE COM</span></div>
+            <div class="social-login">
+                <button class="btn-google-mini" onclick="loginGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                </button>
+            </div>
+        </div>
+
+        <div id="register-container" style="display: none;">
+            <form id="register-form">
+                <div class="input-group">
+                    <input type="text" id="reg-name" placeholder="Nome Completo" required>
+                    <i data-lucide="user" class="input-icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="reg-phone" placeholder="WhatsApp (DDD + Número)" required>
+                    <i data-lucide="phone" class="input-icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="E-mail" required>
+                    <i data-lucide="mail" class="input-icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-pass" placeholder="Senha" required>
+                    <i data-lucide="lock" class="input-icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-confirm" placeholder="Confirmar Senha" required>
+                    <i data-lucide="shield-check" class="input-icon"></i>
+                </div>
+                <button type="submit" class="btn-success">Finalizar Cadastro <i data-lucide="check"></i></button>
+            </form>
+            <div class="toggle-auth">
+                Já tem conta? <a href="#" onclick="toggleAuth('login')">Fazer Login</a>
+            </div>
+        </div>
+
+        <footer class="card-footer">
+            <p>© 2026 Canhota Barber Shop. Todos os direitos reservados.</p>
+            <div class="footer-links"><a href="#">Suporte</a> | <a href="#">Privacidade</a></div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
